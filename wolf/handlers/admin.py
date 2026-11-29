@@ -16,6 +16,7 @@ from .targets import resolve_target
 router = Router(name="admin")
 MAX_AMOUNT = 1_000_000_000
 SKIN_NAME_MAX = 32
+BROADCAST_CHUNK_SIZE = 1900
 
 RESOURCES = {word: code for code, words in {
     "dollars": "доллар|доллары|долларов",
@@ -138,9 +139,13 @@ async def cmd_broadcast(message: Message):
         chats = await db.read(state.chat_ids)
         status = await reply(message, f"📣 Рассылаю в {len(chats)} чат(ов)...")
         sent = failed = 0
+        chunks = [text[i:i + BROADCAST_CHUNK_SIZE]
+                  for i in range(0, len(text), BROADCAST_CHUNK_SIZE)]
         for chat_id in chats:
             try:
-                await message.bot.send_message(chat_id, f"📣 ОБЪЯВЛЕНИЕ\n————————————\n{text}")
+                for index, chunk in enumerate(chunks):
+                    body = f"📣 ОБЪЯВЛЕНИЕ\n————————————\n{chunk}" if index == 0 else chunk
+                    await message.bot.send_message(chat_id, body)
                 sent += 1
             except TelegramForbiddenError:  # бота удалили или заблокировали
                 failed += 1

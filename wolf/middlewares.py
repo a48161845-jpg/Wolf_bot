@@ -51,12 +51,20 @@ class KnownChats(BaseMiddleware):
             self._seen.pop(chat.id, None)
             log.warning("Не удалось сохранить чат %s: %s", chat.id, e)
 
-    async def __call__(self, handler, message, data):
+    def _remember(self, chat):
         now = time.monotonic()
-        last = self._seen.get(message.chat.id)
+        last = self._seen.get(chat.id)
         if last is None or now - last > CHAT_REFRESH_SEC:
-            self._seen[message.chat.id] = now
-            task = asyncio.create_task(self._save(message.chat))
+            self._seen[chat.id] = now
+            task = asyncio.create_task(self._save(chat))
             self._tasks.add(task)
             task.add_done_callback(self._tasks.discard)
+
+    async def __call__(self, handler, message, data):
+        self._remember(message.chat)
         return await handler(message, data)
+
+    async def on_callback(self, handler, callback, data):
+        if callback.message is not None:
+            self._remember(callback.message.chat)
+        return await handler(callback, data)

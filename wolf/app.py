@@ -42,7 +42,9 @@ async def prepare_database():
 
 def build_dispatcher() -> Dispatcher:
     dp = Dispatcher()
-    dp.message.outer_middleware(KnownChats())
+    known_chats = KnownChats()
+    dp.message.outer_middleware(known_chats)
+    dp.callback_query.outer_middleware(known_chats.on_callback)
     dp.callback_query.outer_middleware(CallbackGuard())
     dp.errors.register(on_error)
     handlers.setup(dp)

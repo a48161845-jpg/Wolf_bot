@@ -1,7 +1,11 @@
 """Настройки из переменных окружения."""
 import os
 
+from dotenv import load_dotenv
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+load_dotenv(os.path.join(ROOT, ".env"))
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 # postgres://user:password@host:5432/dbname — если не задана, используется файл SQLite
