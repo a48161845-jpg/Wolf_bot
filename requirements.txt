@@ -1,0 +1,3 @@
+aiogram>=3.7,<4
+# нужен только для PostgreSQL (переменная DATABASE_URL)
+psycopg2-binary>=2.9
