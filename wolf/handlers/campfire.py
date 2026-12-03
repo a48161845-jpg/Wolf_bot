@@ -17,7 +17,7 @@ def _load(tx: Tx, user_id: int):
 
 async def screen(user_id: int):
     pet, potions = await db.write(user_id, _load, user_id)
-    lines = ["🔥 Костёр", "————————————", f"🪵 Дрова: {pet['firewood']:.2f}",
+    lines = ["🔥 Костёр", "————————————", f"🪵 Дрова: {pet['firewood']:g}",
              f"🥩 Плоть: {pet['raw_meat']}", f"🍖 Готовое мясо: {pet['cooked_meat']}", ""]
     if pet["cooking_until"]:
         lines.append(f"♨️ Мясо жарится (осталось {time_left(pet['cooking_until'])})")

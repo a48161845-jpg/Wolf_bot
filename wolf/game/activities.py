@@ -64,17 +64,14 @@ def _roll(loc: C.Location) -> dict:
     for resource, (chance, low, high) in loc.loot.items():
         if random.random() >= chance:
             continue
-        if resource == "firewood":
-            loot[resource] = round(random.uniform(low, high), 2)
-        else:
-            loot[resource] = random.randint(int(low), int(high))
+        loot[resource] = random.randint(int(low), int(high))
     return loot
 
 
 def _scale(loot: dict, resources, factor: float):
     for r in resources:
-        if r in loot:
-            loot[r] = round(loot[r] * factor, 2) if r == "firewood" else round(loot[r] * factor)
+        if r in loot and loot[r] > 0:
+            loot[r] = max(C.LOOT_MIN, round(loot[r] * factor))   # всё целое, не меньше минимума
 
 
 def finish(tx: Tx, user_id: int):

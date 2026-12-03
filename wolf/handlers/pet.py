@@ -23,7 +23,7 @@ def pet_text(pet: dict) -> str:
         f"🐾 {pet['name']}\n————————————\n⭐ Уровень: {level}\n🎭 Скин: {pet['skin']}\n"
         f"⚖️ Вес: {pet['weight']:.1f} кг\n🥩 Сытость: {pets.satiety(pet)[0]}%\n"
         f"🦴 Косточки: {pet['bones']}\n"
-        f"🪵 Дрова: {pet['firewood']:.2f}   🥩 Плоть: {pet['raw_meat']}   🍖 Готового мяса: {pet['cooked_meat']}")
+        f"🪵 Дрова: {pet['firewood']:g}   🥩 Плоть: {pet['raw_meat']}   🍖 Готового мяса: {pet['cooked_meat']}")
     if pet["busy_until"]:
         loc = C.LOCATIONS.get(pet["busy_activity"])
         activity = f"{loc.icon} {loc.title}" if loc else (pet["busy_activity"] or "дела").replace("_", " ")

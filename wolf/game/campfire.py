@@ -25,13 +25,13 @@ def cook(tx: Tx, user_id: int) -> str:
     if pet["cooking_until"]:
         raise GameError("Мясо уже готовится на костре")
     if pet["firewood"] < C.CAMPFIRE_WOOD_MIN or pet["raw_meat"] < C.CAMPFIRE_MEAT_COST:
-        raise GameError(f"Не хватает ресурсов! Нужны дрова 🪵 (остаток: {pet['firewood']:.2f}) "
+        raise GameError(f"Не хватает ресурсов! Нужны дрова 🪵 (остаток: {pet['firewood']:g}) "
                         f"и {C.CAMPFIRE_MEAT_COST} 🥩 плоти.")
-    wood = round(min(random.uniform(*C.CAMPFIRE_WOOD_COST), pet["firewood"]), 2)
+    wood = min(random.randint(*C.CAMPFIRE_WOOD_COST), pet["firewood"])
     wood = max(wood, C.CAMPFIRE_WOOD_MIN)
     pets.add(tx, user_id, firewood=-wood, raw_meat=-C.CAMPFIRE_MEAT_COST)
     pets.update(tx, user_id, cooking_until=iso_in(C.CAMPFIRE_COOK_SECONDS))
-    return (f"🔥 Костёр разожжён! Потрачено {wood:.2f} 🪵. "
+    return (f"🔥 Костёр разожжён! Потрачено {wood:g} 🪵. "
             f"Мясо будет готово через {fmt_time(C.CAMPFIRE_COOK_SECONDS)}")
 
 
